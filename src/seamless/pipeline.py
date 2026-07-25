@@ -268,12 +268,14 @@ def _build_plank(an, n_cols, rows, aspect, seed, stagger):
     asg = assign_patches(lay.n_planks, fake, nb, seed)
 
     n_spliced = 0
+    n_pieces_total = 0
     atlas = np.zeros((lay.n_planks, L, w_i, 3), np.float32)
     for i, ci_ in enumerate(asg):
         key, _, off, fu, fv = cands[ci_]
-        if strips[key].shape[0] - off < L:
+        tex, n_pieces = assemble_plank(strips, key, off, L, rng)
+        n_pieces_total += n_pieces
+        if n_pieces > 1:
             n_spliced += 1
-        tex = assemble_plank(strips, key, off, L, rng)
         if fu:
             tex = tex[::-1]
         if fv:

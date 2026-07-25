@@ -204,11 +204,25 @@ def splice(a: np.ndarray, b: np.ndarray, ov: int, levels: int = 3) -> np.ndarray
 
 
 def assemble_plank(strips: dict, key: str, off: int, L: int,
-                   rng: np.random.Generator, ov_frac: float = 0.10) -> np.ndarray:
-    """A texture exactly `L` long, starting from `strips[key][off:]`."""
-    cur = strips[key][off:off + L]
+                   rng: np.random.Generator, ov_frac: float = 0.10,
+                   cell_frac: tuple[float, float] = (0.2, 0.38)) -> np.ndarray:
+    """A texture exactly `L` long, built as a patchwork of standardised cells.
+
+    Only a handful of joint-free physical planks exist in most scans (4-6 here), far
+    fewer than the number of plank slots in a tile (10+). Taking one of them whole
+    means the *same* grain figure (a knot, a streak) reappears identically a few
+    boards apart, which reads as an obvious repeat even though every seam is
+    geometrically perfect. Capping the initial cell at a random fraction of `L` forces
+    the splicing loop below to always pull in material from at least one *other*
+    physical plank, so every output board is a unique combination even though the
+    source library is small — this is the "standardised cells, reassembled by
+    structure" idea, just applied unconditionally rather than only to fill a gap.
+    """
+    cell_cap = int(rng.uniform(*cell_frac) * L)
+    cur = strips[key][off:off + min(cell_cap, L)]
+    n_pieces = 1
     if cur.shape[0] >= L:
-        return cur[:L]
+        return cur[:L], n_pieces
     others = [k for k in strips if k != key] or list(strips)
     guard = 0
     while cur.shape[0] < L and guard < 6:
@@ -236,10 +250,11 @@ def assemble_plank(strips: dict, key: str, off: int, L: int,
         if best is None:
             break
         cur = splice(cur, best[1], min(ov, best[1].shape[0] - 1))
+        n_pieces += 1
     if cur.shape[0] < L:                       # last resort: mirror-extend
         pad = cur[::-1][:L - cur.shape[0]]
         cur = np.concatenate([cur, pad], 0)
-    return cur[:L]
+    return cur[:L], n_pieces
 
 
 def render_atlas(atlas: np.ndarray, layout, assign: np.ndarray,
