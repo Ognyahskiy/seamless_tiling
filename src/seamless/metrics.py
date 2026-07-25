@@ -73,18 +73,31 @@ def grid_deviation(img: np.ndarray, period: int, axis: int = 1,
     D = line_response(g, 41, 1 if axis == 1 else 0)
     D = D.mean(0) if axis == 1 else D.mean(1)
     D = cv2.GaussianBlur(D.reshape(1, -1), (7, 1), 0).ravel()
-    half = max(2, int(period * 0.25))
+    # By construction the joints sit at an exact integer period, so a real one is
+    # never more than a few px from where it is expected - a wide search window just
+    # invites textured stone/wood grain (which has plenty of gradient energy of its
+    # own, spread over tens of px) to be mistaken for the joint. Grabbing the global
+    # max/centroid of a wide window is not robust to that; a local peak has to be
+    # found near the expected centre, close to its own immediate neighbourhood, or
+    # the line is skipped rather than silently reporting a bogus deviation.
+    from scipy.signal import find_peaks
+    half = max(6, int(period * 0.03))
     devs = []
     for k in range(1, len(D) // period):
         c = k * period
         lo, hi = max(0, c - half), min(len(D), c + half + 1)
         if hi - lo < 5:
             continue
-        devs.append(int(np.argmax(D[lo:hi]) + lo - c))
+        win = D[lo:hi]
+        pk, pr = find_peaks(win, prominence=max(0.5, win.std() * 0.5))
+        if len(pk) == 0:
+            continue
+        j = pk[np.argmin(np.abs(pk - (c - lo)))]
+        devs.append(lo + j - c)
     if not devs:
         return {}
-    d = np.abs(np.array(devs))
-    return {'grid_dev_max_px': int(d.max()), 'grid_dev_mean_px': round(float(d.mean()), 2),
+    d = np.abs(np.array(devs, dtype=float))
+    return {'grid_dev_max_px': round(float(d.max()), 1), 'grid_dev_mean_px': round(float(d.mean()), 2),
             'grid_lines_checked': len(devs)}
 
 

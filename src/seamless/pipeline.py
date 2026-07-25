@@ -9,7 +9,8 @@ from . import analyze as A
 from .layout import RunningBond, Grid, Herringbone, SQ2
 from .synth import (Patch, cell_patches, herringbone_patches,
                     assign_patches, render, sample_strip, sample_cell,
-                    equalize_cells, assemble_plank, render_atlas)
+                    equalize_cells, normalize_cell_border, assemble_plank,
+                    render_atlas)
 
 
 # ------------------------------------------------------------------ small utils
@@ -313,6 +314,15 @@ def _build_grid(an, n_cols, rows, seed):
     raw = {g: sample_cell(an.render_src, q.ox, q.oy, ch_f, cw_f, ch, cw, an.post)
            for g, q in uniq.items()}
     eq = equalize_cells(raw)
+
+    # one canonical bevel for every joint (see normalize_cell_border) instead of
+    # each cell's own, slightly misaligned highlight
+    r = min(p['groove_x'].radius, p['groove_y'].radius)
+    prof = 0.5 * (p['groove_x'].profile[p['groove_x'].radius - r: p['groove_x'].radius + r + 1] +
+                  p['groove_y'].profile[p['groove_y'].radius - r: p['groove_y'].radius + r + 1])
+    canon_groove = A.Groove(r, prof.astype(np.float32))
+    feather = int(round(canon_groove.radius * 2.2))
+    eq = {g: normalize_cell_border(t, canon_groove, feather) for g, t in eq.items()}
 
     def nb(pl):
         c, r = divmod(pl, rows)

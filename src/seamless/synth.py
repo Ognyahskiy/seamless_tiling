@@ -230,6 +230,36 @@ def equalize_cells(atlas: dict[str, np.ndarray], trim_frac: float = 0.15,
     return out
 
 
+def normalize_cell_border(cell: np.ndarray, groove: Groove, feather: int) -> np.ndarray:
+    """Replace each cell's own bevel with one shared, canonical one.
+
+    A cell is cropped exactly at the true joint centre on all four sides, so two
+    neighbouring cells' halves should combine into one continuous joint - the same
+    trick that makes plank grooves free (`pipeline._build_plank`). It relies on every
+    physical joint looking alike; on this decor it does not; the printed highlight
+    that runs alongside each groove sits at a slightly different offset on different
+    physical tiles (confirmed by profiling a real joint - a ~15 px swing). Two
+    *different* physical cells placed side by side then show two mismatched
+    highlights near the same seam, which reads as a faint double line.
+
+    Fix: blur away each cell's own near-border detail (it is exactly the thing that
+    does not match its neighbour) and fade in `groove`'s multiplicative profile,
+    averaged from many real joints, over the same band. Every seam in the output then
+    carries the one shared, correctly centred bevel instead of two competing ones.
+    """
+    h, w = cell.shape[:2]
+    r = groove.radius
+    band = max(feather, r + 2)
+    blurred = cv2.GaussianBlur(cell, (0, 0), max(2.0, band * 0.4))
+    uu = np.minimum(np.arange(h), h - 1 - np.arange(h)).astype(np.float32)[:, None]
+    vv = np.minimum(np.arange(w), w - 1 - np.arange(w)).astype(np.float32)[None, :]
+    d = np.minimum(uu, vv)
+    mix = np.clip(1.0 - d / band, 0.0, 1.0) ** 2
+    out = cell * (1 - mix[..., None]) + blurred * mix[..., None]
+    out = out * groove.as_lut(np.minimum(d, r))
+    return np.clip(out, 0, 1).astype(np.float32)
+
+
 def splice(a: np.ndarray, b: np.ndarray, ov: int, levels: int = 3) -> np.ndarray:
     """Stack `a` over `b` with `ov` rows of overlap, cut along the path of least
     visual difference and merged with a Laplacian pyramid."""
