@@ -187,6 +187,49 @@ def sample_strip(src: np.ndarray, x_left: float, y_top: float, length: int,
     return remap(src, mx, my)
 
 
+def sample_cell(src: np.ndarray, x: float, y: float, ch_f: float, cw_f: float,
+                ch: int, cw: int, post: np.ndarray | None) -> np.ndarray:
+    """One read of a `ch x cw` grid cell starting at the float corner (x, y)."""
+    u = (np.arange(ch, dtype=np.float32)[:, None] + 0.5) * (ch_f / ch) - 0.5
+    v = (np.arange(cw, dtype=np.float32)[None, :] + 0.5) * (cw_f / cw) - 0.5
+    mx = x + v + 0.0 * u
+    my = y + u + 0.0 * v
+    if post is not None:
+        mx, my = (post[0, 0] * mx + post[0, 1] * my + post[0, 2],
+                  post[1, 0] * mx + post[1, 1] * my + post[1, 2])
+    return remap(src, mx, my)
+
+
+def equalize_cells(atlas: dict[str, np.ndarray], trim_frac: float = 0.15,
+                   gain_limit: float = 0.16) -> dict[str, np.ndarray]:
+    """Remove residual low-frequency shading between reused source cells.
+
+    The whole-image illumination correction (`imutil.illumination_field`) is a
+    smooth low-order polynomial and cannot fully absorb a scanner's edge falloff; a
+    cell cropped near the border of the scan can end up a few percent darker than
+    one cropped near the centre. With only a handful of unique cells being repeated
+    across a tile, that residual difference stops looking like noise and reads as a
+    faint but regular banding pattern once tiled. Each cell's mean colour (measured
+    away from its border, where the joint bevel would bias it) is pulled towards the
+    cross-cell median; `gain_limit` caps the correction so genuine per-cell colour
+    variation in the material is not flattened away, only the shared scan bias.
+    """
+    keys = list(atlas)
+    means = []
+    for k in keys:
+        c = atlas[k]
+        h, w = c.shape[:2]
+        ty, tx = int(h * trim_frac), int(w * trim_frac)
+        means.append(c[ty:h - ty, tx:w - tx].mean(axis=(0, 1)))
+    means = np.stack(means)
+    ref = np.median(means, axis=0)
+    out = {}
+    for k, m in zip(keys, means):
+        gain = np.clip(ref / np.maximum(m, 1e-4), 1 - gain_limit, 1 + gain_limit)
+        out[k] = np.clip(atlas[k] * gain[None, None, :], 0, 1).astype(np.float32)
+    return out
+
+
 def splice(a: np.ndarray, b: np.ndarray, ov: int, levels: int = 3) -> np.ndarray:
     """Stack `a` over `b` with `ov` rows of overlap, cut along the path of least
     visual difference and merged with a Laplacian pyramid."""

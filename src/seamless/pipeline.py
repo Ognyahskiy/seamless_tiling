@@ -8,8 +8,8 @@ from .imutil import gray, flatten_illumination, imwrite
 from . import analyze as A
 from .layout import RunningBond, Grid, Herringbone, SQ2
 from .synth import (Patch, cell_patches, herringbone_patches,
-                    assign_patches, render, sample_strip, assemble_plank,
-                    render_atlas)
+                    assign_patches, render, sample_strip, sample_cell,
+                    equalize_cells, assemble_plank, render_atlas)
 
 
 # ------------------------------------------------------------------ small utils
@@ -306,12 +306,29 @@ def _build_grid(an, n_cols, rows, seed):
     n_cols, rows = n_cols or n, n
     lay = Grid(n_cols, rows, cw, ch)
 
+    # one clean read per unique cell, brightness-equalised (see equalize_cells),
+    # then gathered into the tile by integer indexing -> no shading artefacts and
+    # no extra resampling loss beyond the single read
+    uniq = {q.group: q for q in pat if not q.flip}
+    raw = {g: sample_cell(an.render_src, q.ox, q.oy, ch_f, cw_f, ch, cw, an.post)
+           for g, q in uniq.items()}
+    eq = equalize_cells(raw)
+
     def nb(pl):
         c, r = divmod(pl, rows)
         return [((c + 1) % n_cols) * rows + r, ((c - 1) % n_cols) * rows + r,
                 c * rows + (r + 1) % rows, c * rows + (r - 1) % rows]
     asg = assign_patches(lay.n_planks, pat, nb, seed)
-    tile = render(an.render_src, lay, pat, asg, None, None, an.post)
+    atlas = np.zeros((lay.n_planks, ch, cw, 3), np.float32)
+    for i, ci_ in enumerate(asg):
+        q = pat[ci_]
+        tex = eq[q.group]
+        if 'U' in q.flip:
+            tex = tex[::-1]
+        if 'V' in q.flip:
+            tex = tex[:, ::-1]
+        atlas[i] = tex
+    tile = render_atlas(atlas, lay, np.arange(lay.n_planks), None)
     info = dict(kind='grid', cell=(cw, ch), n_cols=n_cols, rows=rows,
                 ref_x=[c * cw - 1 for c in range(1, n_cols)],
                 ref_y=[r * ch - 1 for r in range(1, rows)],
