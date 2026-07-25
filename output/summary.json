@@ -1,0 +1,271 @@
+{
+  "84953235_01": {
+    "seam_v": 0.595,
+    "seam_h": 0.782,
+    "rank_v": 0.0,
+    "rank_h": 0.0,
+    "seam_v_vs_flat": 0.595,
+    "seam_h_vs_flat": 0.782,
+    "ms": 4338,
+    "kind": "herringbone",
+    "plank_w": 158.2,
+    "plank_l": 632.8,
+    "k": 4,
+    "px": 9,
+    "qy": 2,
+    "tile": [
+      1790,
+      2014
+    ],
+    "n_source_planks": 25,
+    "fit_score": 2.815,
+    "period_expected": 224.0,
+    "period_refit": 223.81,
+    "period_autocorr": 154.0,
+    "naive": {
+      "seam_v": 3.746,
+      "seam_h": 3.601,
+      "rank_v": 1.0,
+      "rank_h": 1.0,
+      "seam_v_vs_flat": 3.746,
+      "seam_h_vs_flat": 3.601
+    },
+    "mirror_tile": {
+      "seam_v": 0.0,
+      "seam_h": 0.0,
+      "rank_v": 0.0,
+      "rank_h": 0.0,
+      "seam_v_vs_flat": 0.0,
+      "seam_h_vs_flat": 0.0
+    },
+    "offset_feather": {
+      "seam_v": 1.022,
+      "seam_h": 1.09,
+      "rank_v": 0.563,
+      "rank_h": 0.77,
+      "seam_v_vs_flat": 1.022,
+      "seam_h_vs_flat": 1.09
+    },
+    "offset_quilt": {
+      "seam_v": 1.195,
+      "seam_h": 1.573,
+      "rank_v": 0.989,
+      "rank_h": 0.999,
+      "seam_v_vs_flat": 1.195,
+      "seam_h_vs_flat": 1.573
+    },
+    "frequency_wrap": {
+      "seam_v": 2.923,
+      "seam_h": 2.555,
+      "rank_v": 1.0,
+      "rank_h": 1.0,
+      "seam_v_vs_flat": 2.923,
+      "seam_h_vs_flat": 2.555
+    }
+  },
+  "85346059": {
+    "seam_v": 0.901,
+    "seam_h": 1.042,
+    "rank_v": 0.0,
+    "rank_h": 0.5,
+    "seam_v_vs_flat": 1.982,
+    "seam_h_vs_flat": 2.24,
+    "ms": 4097,
+    "kind": "grid",
+    "cell": [
+      559,
+      562
+    ],
+    "n_cols": 3,
+    "rows": 3,
+    "tile": [
+      1686,
+      1677
+    ],
+    "n_source_planks": 6,
+    "grid_dev_max_px": 5,
+    "grid_dev_mean_px": 3.12,
+    "grid_lines_checked": 8,
+    "period_expected": 559.0,
+    "period_refit": 558.71,
+    "period_autocorr": 559.0,
+    "naive": {
+      "seam_v": 1.595,
+      "seam_h": 0.868,
+      "rank_v": 1.0,
+      "rank_h": 0.5,
+      "seam_v_vs_flat": 1.771,
+      "seam_h_vs_flat": 2.095
+    },
+    "mirror_tile": {
+      "seam_v": 0.0,
+      "seam_h": 0.0,
+      "rank_v": 0.0,
+      "rank_h": 0.0,
+      "seam_v_vs_flat": 0.0,
+      "seam_h_vs_flat": 0.0
+    },
+    "offset_feather": {
+      "seam_v": 1.335,
+      "seam_h": 0.673,
+      "rank_v": 1.0,
+      "rank_h": 0.0,
+      "seam_v_vs_flat": 1.13,
+      "seam_h_vs_flat": 1.022
+    },
+    "offset_quilt": {
+      "seam_v": 1.094,
+      "seam_h": 1.106,
+      "rank_v": 0.5,
+      "rank_h": 1.0,
+      "seam_v_vs_flat": 1.064,
+      "seam_h_vs_flat": 1.121
+    },
+    "frequency_wrap": {
+      "seam_v": 1.576,
+      "seam_h": 0.756,
+      "rank_v": 1.0,
+      "rank_h": 0.5,
+      "seam_v_vs_flat": 1.749,
+      "seam_h_vs_flat": 1.824
+    }
+  },
+  "89436101_02": {
+    "seam_v": 1.303,
+    "seam_h": 0.993,
+    "rank_v": 0.75,
+    "rank_h": 0.333,
+    "seam_v_vs_flat": 6.056,
+    "seam_h_vs_flat": 1.489,
+    "ms": 6252,
+    "kind": "plank",
+    "plank_w": 400,
+    "plank_l": 1798,
+    "n_cols": 5,
+    "rows": 2,
+    "tile": [
+      3596,
+      2000
+    ],
+    "n_source_planks": 4,
+    "longest_free_run": 1960,
+    "spliced_planks": 4,
+    "aspect": 4.5,
+    "stagger": 2,
+    "grid_dev_max_px": 2,
+    "grid_dev_mean_px": 1.0,
+    "grid_lines_checked": 14,
+    "period_expected": 400.0,
+    "period_refit": 400.0,
+    "period_autocorr": 400.0,
+    "naive": {
+      "seam_v": 3.583,
+      "seam_h": 5.791,
+      "rank_v": 1.0,
+      "rank_h": 1.0,
+      "seam_v_vs_flat": 3.35,
+      "seam_h_vs_flat": 5.846
+    },
+    "mirror_tile": {
+      "seam_v": 0.0,
+      "seam_h": 0.0,
+      "rank_v": 0.0,
+      "rank_h": 0.0,
+      "seam_v_vs_flat": 0.0,
+      "seam_h_vs_flat": 0.0
+    },
+    "offset_feather": {
+      "seam_v": 1.862,
+      "seam_h": 1.261,
+      "rank_v": 1.0,
+      "rank_h": 0.8,
+      "seam_v_vs_flat": 1.723,
+      "seam_h_vs_flat": 1.143
+    },
+    "offset_quilt": {
+      "seam_v": 1.693,
+      "seam_h": 1.222,
+      "rank_v": 1.0,
+      "rank_h": 1.0,
+      "seam_v_vs_flat": 1.75,
+      "seam_h_vs_flat": 1.193
+    },
+    "frequency_wrap": {
+      "seam_v": 1.591,
+      "seam_h": 3.612,
+      "rank_v": 1.0,
+      "rank_h": 1.0,
+      "seam_v_vs_flat": 1.488,
+      "seam_h_vs_flat": 3.646
+    }
+  },
+  "89438339": {
+    "seam_v": 0.746,
+    "seam_h": 1.024,
+    "rank_v": 0.0,
+    "rank_h": 0.667,
+    "seam_v_vs_flat": 0.948,
+    "seam_h_vs_flat": 1.244,
+    "ms": 1804,
+    "kind": "plank",
+    "plank_w": 228,
+    "plank_l": 1001,
+    "n_cols": 5,
+    "rows": 2,
+    "tile": [
+      2002,
+      1140
+    ],
+    "n_source_planks": 6,
+    "longest_free_run": 996,
+    "spliced_planks": 10,
+    "aspect": 4.39,
+    "stagger": 2,
+    "grid_dev_max_px": 1,
+    "grid_dev_mean_px": 0.79,
+    "grid_lines_checked": 14,
+    "period_expected": 228.0,
+    "period_refit": 228.02,
+    "period_autocorr": 228.0,
+    "naive": {
+      "seam_v": 0.865,
+      "seam_h": 2.391,
+      "rank_v": 0.5,
+      "rank_h": 1.0,
+      "seam_v_vs_flat": 1.058,
+      "seam_h_vs_flat": 2.389
+    },
+    "mirror_tile": {
+      "seam_v": 0.0,
+      "seam_h": 0.0,
+      "rank_v": 0.0,
+      "rank_h": 0.0,
+      "seam_v_vs_flat": 0.0,
+      "seam_h_vs_flat": 0.0
+    },
+    "offset_feather": {
+      "seam_v": 1.172,
+      "seam_h": 1.147,
+      "rank_v": 0.75,
+      "rank_h": 0.6,
+      "seam_v_vs_flat": 1.463,
+      "seam_h_vs_flat": 1.082
+    },
+    "offset_quilt": {
+      "seam_v": 0.993,
+      "seam_h": 1.13,
+      "rank_v": 0.5,
+      "rank_h": 0.6,
+      "seam_v_vs_flat": 1.279,
+      "seam_h_vs_flat": 1.099
+    },
+    "frequency_wrap": {
+      "seam_v": 0.729,
+      "seam_h": 2.01,
+      "rank_v": 0.25,
+      "rank_h": 1.0,
+      "seam_v_vs_flat": 0.891,
+      "seam_h_vs_flat": 2.007
+    }
+  }
+}
